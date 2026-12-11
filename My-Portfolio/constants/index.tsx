@@ -200,7 +200,7 @@ export const PROJECTS = [
     description:
       "A modern, responsive personal portfolio website showcasing my professional profile, technical skills, projects, certifications and development experience.",
     image: portfolio,
-    githubLink: "https://github.com/Makinthan2001/My-Portfolio",
+    githubLink: "https://github.com/2000kowsika/MyPortfolio",
     viewDemo:
       "https://my-portfolio-eight-gold-74.vercel.app/",
     tech: [

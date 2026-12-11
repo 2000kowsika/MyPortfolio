@@ -323,18 +323,20 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
             className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
 
-          {/* Subtle dark overlay for clear button readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent pointer-events-none" />
+          {/* Subtle dark overlay on hover (and light tint on mobile) */}
+          <div className="absolute inset-0 bg-black/25 md:bg-black/45 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
-          {/* Prominent Check Details Button Over Image */}
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="absolute bottom-3.5 left-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <FiLayers className="w-4 h-4 shrink-0" />
-            <span>Check Details</span>
-          </button>
+          {/* Centered View Details Button (hover-reveal on desktop, touch-accessible on mobile) */}
+          <div className="absolute inset-0 z-10 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-all duration-300 md:pointer-events-none md:group-hover:pointer-events-auto md:group-focus-within:pointer-events-auto">
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 md:scale-95 md:group-hover:scale-100 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <FiLayers className="w-4 h-4 shrink-0" />
+              <span>View Details</span>
+            </button>
+          </div>
         </div>
 
         {/* Bottom Section – Project Information */}
@@ -379,10 +381,10 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
 
           {/* Action Buttons */}
           <div
-            className={`grid gap-3 mt-auto ${
+            className={`grid gap-2.5 sm:gap-3 mt-auto ${
               config.actions.length === 1
                 ? "grid-cols-1"
-                : "grid-cols-1 min-[380px]:grid-cols-2"
+                : "grid-cols-1 min-[360px]:grid-cols-2"
             }`}
           >
             {config.actions.map((action) => (
@@ -393,14 +395,14 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
                 rel="noopener noreferrer"
                 className={
                   action.variant === "white"
-                    ? "w-full min-h-[46px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 border-gray-900 text-gray-900 bg-white hover:bg-gray-100 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap overflow-hidden"
+                    ? "w-full min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border-2 border-gray-900 text-gray-900 bg-white hover:bg-gray-100 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap"
                     : action.variant === "outline"
-                      ? `flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+                      ? `w-full min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
                           theme === "dark"
                             ? "border-gray-400 text-white hover:bg-gray-700/60"
                             : "border-gray-900 text-gray-900 bg-white hover:bg-gray-50"
                         }`
-                      : "flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white hover:opacity-95 shadow-md text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap"
+                      : "w-full min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white hover:opacity-95 shadow-md text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap"
                 }
               >
                 {renderActionIcon(action.icon)}

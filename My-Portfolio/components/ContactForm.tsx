@@ -6,6 +6,7 @@ import { FiSend, FiUser, FiMail, FiMessageSquare } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/contexts/ThemeContext';
 import ClientOnly from './ClientOnly';
+import NightModeBackdrop from './NightModeBackdrop';
 
 const ContactForm = () => {
     const { theme, isHydrated } = useTheme();
@@ -85,8 +86,16 @@ const ContactForm = () => {
     };
 
     return (
-        <div className="w-full sm:min-h-screen transition-colors duration-300 bg-transparent pt-2 xs:pt-4 sm:pt-10 pb-2 xs:pb-4 sm:pb-6 md:pb-8 lg:pb-10" id='contact'>
-            <section className={`container mx-auto max-w-6xl pl-2 pr-6 sm:pl-4 sm:pr-8 lg:pl-6 lg:pr-12 pb-2 xs:pb-4 sm:pb-6 md:pb-8 lg:pb-10 transition-colors duration-300 ${
+        <div
+          className={`relative overflow-hidden w-full sm:min-h-screen transition-colors duration-300 pt-2 xs:pt-4 sm:pt-10 pb-2 xs:pb-4 sm:pb-6 md:pb-8 lg:pb-10 ${
+            isHydrated && theme === 'dark'
+              ? 'bg-gradient-to-b from-[#0c1427] via-[#0f172a] to-[#0A192F]'
+              : 'bg-transparent'
+          }`}
+          id='contact'
+        >
+            <NightModeBackdrop variant="purple" />
+            <section className={`relative z-10 container mx-auto max-w-6xl pl-2 pr-6 sm:pl-4 sm:pr-8 lg:pl-6 lg:pr-12 pb-2 xs:pb-4 sm:pb-6 md:pb-8 lg:pb-10 transition-colors duration-300 ${
                 isHydrated && theme === 'dark' ? 'text-gray-100' : 'text-gray-800'
             }`}>
             <Toaster />

@@ -8,10 +8,12 @@ import Projects from '@/components/Projects'
 import Experience from '@/components/Experience'
 import ContactForm from '@/components/ContactForm'
 import Footer from '@/components/Footer'
+import LoadingScreen from '@/components/LoadingScreen'
 
 const page = () => {
   return (
     <div className="relative w-full min-h-screen antialiased transition-colors duration-300 overflow-x-hidden">
+     <LoadingScreen />
      {/* Left Sidebar - Skills Animation */}
      <SkillsAnimation />
      
