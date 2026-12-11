@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/contexts/ThemeContext";
+import GlobalToaster from "@/components/GlobalToaster";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -122,7 +123,11 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased theme-loading">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>{}children</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <GlobalToaster />
+        </ThemeProvider>
       </body>
     </html>
   );

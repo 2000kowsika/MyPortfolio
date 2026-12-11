@@ -1,11 +1,12 @@
 "use client"
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import { FiSend, FiUser, FiMail, FiMessageSquare } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/contexts/ThemeContext';
 import ClientOnly from './ClientOnly';
+
 
 const ContactForm = () => {
     const { theme, isHydrated } = useTheme();
@@ -100,40 +101,6 @@ const ContactForm = () => {
 
     return (
         <>
-        <Toaster
-            position="top-center"
-            gutter={10}
-            containerStyle={{
-                top: 16,
-                zIndex: 2147483647,
-            }}
-            toastOptions={{
-                duration: 3500,
-                style: {
-                    background: isHydrated && theme === 'dark' ? '#111827' : '#ffffff',
-                    color: isHydrated && theme === 'dark' ? '#f3f4f6' : '#111827',
-                    border: isHydrated && theme === 'dark' ? '1px solid #374151' : '1px solid #e5e7eb',
-                    boxShadow: isHydrated && theme === 'dark'
-                        ? '0 12px 30px rgba(0, 0, 0, 0.45)'
-                        : '0 12px 30px rgba(15, 23, 42, 0.16)',
-                    borderRadius: '12px',
-                    padding: '12px 14px',
-                    maxWidth: 'min(92vw, 460px)',
-                },
-                success: {
-                    iconTheme: {
-                        primary: '#22c55e',
-                        secondary: '#ffffff',
-                    },
-                },
-                error: {
-                    iconTheme: {
-                        primary: '#ef4444',
-                        secondary: '#ffffff',
-                    },
-                },
-            }}
-        />
         <div
           className={`relative overflow-hidden w-full sm:min-h-screen transition-colors duration-300 pt-2 xs:pt-4 sm:pt-10 pb-2 xs:pb-4 sm:pb-6 md:pb-8 lg:pb-10 ${
             isHydrated && theme === 'dark'
