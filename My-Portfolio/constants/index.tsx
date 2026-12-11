@@ -144,7 +144,7 @@ export const PROJECTS = [
     image: pyramidEdu,
     githubLink: "https://github.com/2000kowsika/PyramidEdu_Frontend",
     backendGithubLink: "https://github.com/2000kowsika/PyramidEdu_Backend",
-    viewDemo: "",
+    viewDemo: "https://lnkd.in/p/gedQdWgQ",
     tech: [
       "Next.js",
       "React.js",
