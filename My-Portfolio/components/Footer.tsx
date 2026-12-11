@@ -11,14 +11,14 @@ const Footer = () => {
     return (
         <footer className={`relative border-t transition-colors duration-300 ${
             theme === 'dark' 
-                ? 'bg-[#0A192F] border-gray-800' 
+                ? 'bg-transparent border-gray-800' 
                 : 'bg-gray-50 border-gray-200'
         }`}>
             <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 xs:py-8 sm:py-10 md:py-12 lg:py-14'>
                 {/* Gradient Overlay */}
                 <div className={`absolute inset-0 bg-gradient-to-t pointer-events-none ${
                     theme === 'dark' 
-                        ? 'from-[#0A192F] via-transparent to-transparent' 
+                        ? 'from-[#090f24]/90 via-transparent to-transparent' 
                         : 'from-gray-50 via-transparent to-transparent'
                 }`} />
 

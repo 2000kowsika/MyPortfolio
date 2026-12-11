@@ -5,7 +5,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { FaGraduationCap, FaCalendarAlt, FaUniversity } from "react-icons/fa";
 import { useTheme } from "@/contexts/ThemeContext";
-import NightModeBackdrop from "./NightModeBackdrop";
 
 const EducationSection = () => {
   const { theme } = useTheme();
@@ -14,7 +13,7 @@ const EducationSection = () => {
     <motion.section
       className={`relative w-full sm:min-h-screen transition-colors duration-300 pt-10 pb-2 xs:pb-4 sm:pb-8 md:pb-10 lg:pb-12 ${
         theme === "dark"
-          ? "bg-gradient-to-b from-[#0b1328] via-[#111a33] to-[#0c1427]"
+          ? "bg-transparent"
           : "bg-transparent"
       }`}
       id="education"
@@ -23,7 +22,6 @@ const EducationSection = () => {
       transition={{ duration: 0.4, ease: "easeOut" }}
       viewport={{ once: true, amount: 0.2 }}
     >
-      <NightModeBackdrop variant="blue" />
       {/* Animated background effects */}
       <motion.div
         className="absolute inset-0 overflow-hidden"

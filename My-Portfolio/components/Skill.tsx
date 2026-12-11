@@ -6,7 +6,6 @@ import { FiCode, FiServer, FiDatabase, FiTool, FiLayers } from 'react-icons/fi';
 import Image from 'next/image';
 import { useTheme } from '@/contexts/ThemeContext';
 import CertificatesSection from './CertificatesSection';
-import NightModeBackdrop from './NightModeBackdrop';
 
 
 
@@ -65,7 +64,7 @@ const Skills = () => {
     <motion.section
       className={`relative w-full min-h-screen transition-colors duration-300 pt-10 pb-12 sm:pb-16 md:pb-20 overflow-hidden ${
         theme === 'dark'
-          ? 'bg-gradient-to-b from-[#0b1329] via-[#111c36] to-[#0d162d]'
+          ? 'bg-transparent'
           : 'bg-transparent'
       }`}
       id="skills"
@@ -74,8 +73,6 @@ const Skills = () => {
       transition={{ duration: 0.5, ease: "easeOut" }}
       viewport={{ once: true, amount: 0.1 }}
     >
-
-      <NightModeBackdrop variant="cyan" />
       {/* Animated background effects - same as About section */}
       <motion.div 
         className="absolute inset-0 overflow-hidden z-10"

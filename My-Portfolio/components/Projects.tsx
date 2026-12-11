@@ -7,7 +7,6 @@ import Image, { StaticImageData } from "next/image";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
 import { useTheme } from "@/contexts/ThemeContext";
 import GearSphereProjectCard from "./GearSphereProjectCard";
-import NightModeBackdrop from "./NightModeBackdrop";
 import ShowcaseProjectCard, {
   ShowcaseProjectConfig,
   ShowcaseProjectItem,
@@ -275,7 +274,7 @@ const Projects = () => {
   return (
     <motion.section
       className={`relative w-full min-h-screen transition-colors duration-300 px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pb-16 md:pb-20 ${theme === "dark"
-        ? "text-gray-100 bg-gradient-to-b from-[#0d162d] via-[#0f172a] to-[#0b1328]"
+        ? "text-gray-100 bg-transparent"
         : "text-gray-800 bg-white"
         }`}
       id="projects"
@@ -284,7 +283,6 @@ const Projects = () => {
       transition={{ duration: 0.6, ease: "easeOut" }}
       viewport={{ once: true, amount: 0.2 }}
     >
-      <NightModeBackdrop variant="purple" />
       {/* Animated background effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div

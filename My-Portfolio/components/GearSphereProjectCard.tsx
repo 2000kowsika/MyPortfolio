@@ -277,25 +277,26 @@ const GearSphereProjectCard: React.FC<GearSphereProjectCardProps> = ({
             : "bg-white border-gray-200/80 hover:border-blue-300"
         }`}
       >
-        {/* Top Section – Full-Bleed Preview Image + Check Details Button */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-900">
-          <Image
-            src={project.image}
-            alt={project.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
+        {/* Top Section – Preview Image + Left-Aligned View Details Button */}
+        <div className="p-4 sm:p-5 pb-0">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-gray-900">
+            <Image
+              src={project.image}
+              alt={project.name}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+            />
 
-          {/* Subtle dark overlay on hover (and light tint on mobile) */}
-          <div className="absolute inset-0 bg-black/25 md:bg-black/45 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            {/* Subtle dark overlay on hover (and light tint on mobile) */}
+            <div className="absolute inset-0 bg-black/25 md:bg-black/45 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" />
+          </div>
 
-          {/* Centered View Details Button (hover-reveal on desktop, touch-accessible on mobile) */}
-          <div className="absolute inset-0 z-10 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-all duration-300 md:pointer-events-none md:group-hover:pointer-events-auto md:group-focus-within:pointer-events-auto">
+          <div className="mt-3 flex justify-start">
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 md:scale-95 md:group-hover:scale-100 hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
             >
               <FiLayers className="w-4 h-4 shrink-0" />
               <span>View Details</span>

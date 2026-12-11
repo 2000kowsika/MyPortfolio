@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import profileImg from "@/assets/profile-cutout.png";
+import profileImg from "@/assets/profile-photo.jpg";
 import { HERO } from "@/constants";
 import { useTheme } from "@/contexts/ThemeContext";
 
@@ -85,7 +85,7 @@ const LoadingScreen = () => {
                   alt={`${HERO.name} profile`}
                   fill
                   priority
-                  unoptimized
+                  quality={100}
                   sizes="128px"
                   className="object-cover object-top translate-y-1"
                 />

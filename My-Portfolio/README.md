@@ -70,7 +70,7 @@ yarn install
 ```env
 NEXT_PUBLIC_EMAIL_SERVICE_ID=your_emailjs_service_id
 NEXT_PUBLIC_EMAIL_TEMPLATE_ID=your_emailjs_template_id
-NEXT_PUBLIC_EMAIL_API_ID=your_emailjs_public_key
+NEXT_PUBLIC_EMAIL_PUBLIC_KEY=your_emailjs_public_key
 ```
 
 4. **Run the development server**
@@ -153,14 +153,16 @@ To enable the contact form functionality:
    ```env
    NEXT_PUBLIC_EMAIL_SERVICE_ID=service_xxxxxxx
    NEXT_PUBLIC_EMAIL_TEMPLATE_ID=template_xxxxxxx
-   NEXT_PUBLIC_EMAIL_API_ID=your_public_key
+   NEXT_PUBLIC_EMAIL_PUBLIC_KEY=your_public_key
    ```
 
 3. **Template Variables**
-   Your EmailJS template should include:
+   Your EmailJS template should include these variables (the contact form sends them as `name`, `email`, and `message`):
    - `{{name}}` - Sender's name
    - `{{email}}` - Sender's email
    - `{{message}}` - Message content
+
+   Add the values to `.env.local` in the Next.js project directory and restart the development server. For a deployed site, add the same variables to the hosting provider's environment settings and redeploy. The previous `NEXT_PUBLIC_EMAIL_API_ID` name is still supported for existing deployments.
 
 ## 📱 Responsive Design
 

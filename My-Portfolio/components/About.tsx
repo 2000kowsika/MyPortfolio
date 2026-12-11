@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { FiMonitor, FiLayers } from "react-icons/fi";
 import { FaMobileAlt } from "react-icons/fa";
 import { useTheme } from "@/contexts/ThemeContext";
-import NightModeBackdrop from "./NightModeBackdrop";
 
 const services = [
   {
@@ -80,12 +79,11 @@ const About = () => {
     <section
       className={`relative w-full min-h-screen transition-colors duration-300 pt-10 pb-12 sm:pb-16 md:pb-20 ${
         theme === "dark"
-          ? "bg-gradient-to-b from-[#0b1224] via-[#0f172a] to-[#0b1329]"
+          ? "bg-transparent"
           : "bg-transparent"
       }`}
       id="about"
     >
-      <NightModeBackdrop variant="blue" />
       {/* Animated background effects */}
       <div className="absolute inset-0 overflow-hidden">
         <div

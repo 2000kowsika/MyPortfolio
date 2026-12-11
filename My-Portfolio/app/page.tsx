@@ -9,6 +9,7 @@ import Experience from '@/components/Experience'
 import ContactForm from '@/components/ContactForm'
 import Footer from '@/components/Footer'
 import LoadingScreen from '@/components/LoadingScreen'
+import SectionAmbientBackground from '@/components/SectionAmbientBackground'
 
 const page = () => {
   return (
@@ -24,13 +25,18 @@ const page = () => {
        {/* Scrollable Content */}
        <main className="w-full max-w-full overflow-x-hidden">
          <Hero />
-         <About />
-         <Skills />
-         <Projects />
-         {/* <Experience /> */}
-         <EducationSection />
-         <ContactForm />
-         <Footer />
+         <div className="relative isolate">
+           <SectionAmbientBackground />
+           <div className="relative z-10">
+             <About />
+             <Skills />
+             <Projects />
+             {/* <Experience /> */}
+             <EducationSection />
+             <ContactForm />
+             <Footer />
+           </div>
+         </div>
        </main>
      </div>
     </div>

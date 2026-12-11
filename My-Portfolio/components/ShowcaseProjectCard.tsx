@@ -89,6 +89,7 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
   }, [isModalOpen]);
 
   const modalTitleId = `${project.name.toLowerCase().replace(/\s+/g, "-")}-modal-title`;
+  const isPyramidEduCard = project.name === "PyramidEdu";
 
   const renderActionIcon = (icon: "github" | "external") =>
     icon === "github" ? (
@@ -96,6 +97,29 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
     ) : (
       <FiExternalLink className="w-4 h-4 shrink-0" />
     );
+
+  const getCardActionClassName = (action: ShowcaseActionButton) =>
+    action.variant === "white"
+      ? "w-full min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border-2 border-gray-900 text-gray-900 bg-white hover:bg-gray-100 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap"
+      : action.variant === "outline"
+        ? `w-full min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
+            theme === "dark"
+              ? "border-gray-400 text-white hover:bg-gray-700/60"
+              : "border-gray-900 text-gray-900 bg-white hover:bg-gray-50"
+          }`
+        : "w-full min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white hover:opacity-95 shadow-md text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap";
+
+  const getModalActionClassName = (action: ShowcaseActionButton) =>
+    action.variant === "outline" || action.variant === "white"
+      ? "flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl border-2 border-gray-900 text-gray-900 bg-white hover:bg-gray-50 text-sm font-semibold transition-all duration-200"
+      : "flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white hover:opacity-95 shadow-md text-sm font-semibold transition-all duration-200";
+
+  const pyramidEduPrimaryActions = isPyramidEduCard
+    ? config.actions.filter((action) => action.cardLabel !== "Demo")
+    : [];
+  const pyramidEduDemoAction = isPyramidEduCard
+    ? config.actions.find((action) => action.cardLabel === "Demo")
+    : undefined;
 
   const modalContent = (
     <AnimatePresence>
@@ -269,29 +293,62 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
               </div>
 
               {/* Bottom Action Buttons */}
-              <div
-                className={`grid grid-cols-1 gap-3 pt-2 ${
-                  config.actions.length > 1 ? "sm:grid-cols-2" : ""
-                }`}
-              >
-                {config.actions.map((action) => (
-                  <a
-                    key={action.modalLabel}
-                    href={action.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={
-                      action.variant === "outline" || action.variant === "white"
-                        ? "flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl border-2 border-gray-900 text-gray-900 bg-white hover:bg-gray-50 text-sm font-semibold transition-all duration-200"
-                        : "flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white hover:opacity-95 shadow-md text-sm font-semibold transition-all duration-200"
-                    }
-                  >
-                    {renderActionIcon(action.icon)}
-                    <span>{action.modalLabel}</span>
-                    <MdArrowOutward className="w-4 h-4 shrink-0" />
-                  </a>
-                ))}
-              </div>
+              {isPyramidEduCard ? (
+                <div className="pt-2 space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {pyramidEduPrimaryActions.map((action) => (
+                      <a
+                        key={action.modalLabel}
+                        href={action.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={getModalActionClassName(action)}
+                      >
+                        {renderActionIcon(action.icon)}
+                        <span>{action.modalLabel}</span>
+                        <MdArrowOutward className="w-4 h-4 shrink-0" />
+                      </a>
+                    ))}
+                  </div>
+
+                  {pyramidEduDemoAction && (
+                    <div className="flex justify-center">
+                      <a
+                        href={pyramidEduDemoAction.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${getModalActionClassName(
+                          pyramidEduDemoAction
+                        )} w-full max-w-[280px]`}
+                      >
+                        {renderActionIcon(pyramidEduDemoAction.icon)}
+                        <span>{pyramidEduDemoAction.modalLabel}</span>
+                        <MdArrowOutward className="w-4 h-4 shrink-0" />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div
+                  className={`grid grid-cols-1 gap-3 pt-2 ${
+                    config.actions.length > 1 ? "sm:grid-cols-2" : ""
+                  }`}
+                >
+                  {config.actions.map((action) => (
+                    <a
+                      key={action.modalLabel}
+                      href={action.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={getModalActionClassName(action)}
+                    >
+                      {renderActionIcon(action.icon)}
+                      <span>{action.modalLabel}</span>
+                      <MdArrowOutward className="w-4 h-4 shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </motion.div>
         </motion.div>
@@ -313,25 +370,26 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
             : "bg-white border-gray-200/80 hover:border-blue-300"
         }`}
       >
-        {/* Top Section – Full-Bleed Preview Image + Check Details Button */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-900">
-          <Image
-            src={project.image}
-            alt={project.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-          />
+        {/* Top Section – Preview Image + Left-Aligned View Details Button */}
+        <div className="p-4 sm:p-5 pb-0">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-gray-900">
+            <Image
+              src={project.image}
+              alt={project.name}
+              fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover object-left-top transition-transform duration-500 group-hover:scale-105"
+            />
 
-          {/* Subtle dark overlay on hover (and light tint on mobile) */}
-          <div className="absolute inset-0 bg-black/25 md:bg-black/45 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" />
+            {/* Subtle dark overlay on hover (and light tint on mobile) */}
+            <div className="absolute inset-0 bg-black/25 md:bg-black/45 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" />
+          </div>
 
-          {/* Centered View Details Button (hover-reveal on desktop, touch-accessible on mobile) */}
-          <div className="absolute inset-0 z-10 flex items-center justify-center opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-all duration-300 md:pointer-events-none md:group-hover:pointer-events-auto md:group-focus-within:pointer-events-auto">
+          <div className="mt-3 flex justify-start">
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 md:scale-95 md:group-hover:scale-100 hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
             >
               <FiLayers className="w-4 h-4 shrink-0" />
               <span>View Details</span>
@@ -380,37 +438,64 @@ const ShowcaseProjectCard: React.FC<ShowcaseProjectCardProps> = ({
           </div>
 
           {/* Action Buttons */}
-          <div
-            className={`grid gap-2.5 sm:gap-3 mt-auto ${
-              config.actions.length === 1
-                ? "grid-cols-1"
-                : "grid-cols-1 min-[360px]:grid-cols-2"
-            }`}
-          >
-            {config.actions.map((action) => (
-              <a
-                key={action.cardLabel}
-                href={action.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={
-                  action.variant === "white"
-                    ? "w-full min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border-2 border-gray-900 text-gray-900 bg-white hover:bg-gray-100 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap"
-                    : action.variant === "outline"
-                      ? `w-full min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
-                          theme === "dark"
-                            ? "border-gray-400 text-white hover:bg-gray-700/60"
-                            : "border-gray-900 text-gray-900 bg-white hover:bg-gray-50"
-                        }`
-                      : "w-full min-h-[44px] flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-500 text-white hover:opacity-95 shadow-md text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap"
-                }
-              >
-                {renderActionIcon(action.icon)}
-                <span>{action.cardLabel}</span>
-                <MdArrowOutward className="w-4 h-4 shrink-0" />
-              </a>
-            ))}
-          </div>
+          {isPyramidEduCard ? (
+            <div className="mt-auto space-y-2.5 sm:space-y-3">
+              <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 sm:gap-3">
+                {pyramidEduPrimaryActions.map((action) => (
+                  <a
+                    key={action.cardLabel}
+                    href={action.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={getCardActionClassName(action)}
+                  >
+                    {renderActionIcon(action.icon)}
+                    <span>{action.cardLabel}</span>
+                    <MdArrowOutward className="w-4 h-4 shrink-0" />
+                  </a>
+                ))}
+              </div>
+
+              {pyramidEduDemoAction && (
+                <div className="flex justify-center">
+                  <a
+                    href={pyramidEduDemoAction.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${getCardActionClassName(
+                      pyramidEduDemoAction
+                    )} max-w-[240px]`}
+                  >
+                    {renderActionIcon(pyramidEduDemoAction.icon)}
+                    <span>{pyramidEduDemoAction.cardLabel}</span>
+                    <MdArrowOutward className="w-4 h-4 shrink-0" />
+                  </a>
+                </div>
+              )}
+            </div>
+          ) : (
+            <div
+              className={`grid gap-2.5 sm:gap-3 mt-auto ${
+                config.actions.length === 1
+                  ? "grid-cols-1"
+                  : "grid-cols-1 min-[360px]:grid-cols-2"
+              }`}
+            >
+              {config.actions.map((action) => (
+                <a
+                  key={action.cardLabel}
+                  href={action.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={getCardActionClassName(action)}
+                >
+                  {renderActionIcon(action.icon)}
+                  <span>{action.cardLabel}</span>
+                  <MdArrowOutward className="w-4 h-4 shrink-0" />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </motion.div>
 

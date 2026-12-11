@@ -6,7 +6,6 @@ import { FiSend, FiUser, FiMail, FiMessageSquare } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/contexts/ThemeContext';
 import ClientOnly from './ClientOnly';
-import NightModeBackdrop from './NightModeBackdrop';
 
 const ContactForm = () => {
     const { theme, isHydrated } = useTheme();
@@ -35,17 +34,17 @@ const ContactForm = () => {
 
     const validate = () => {
         const validationErrors: Partial<{ name: string; email: string; message: string }> = {};
-        if (!formData.name) validationErrors.name = "Name is required";
+        if (!formData.name.trim()) validationErrors.name = "Name is required";
         if (!formData.email) {
             validationErrors.email = "Email is required";
         } else if (!/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/.test(formData.email)) {
             validationErrors.email = "Email is invalid";
         }
-        if (!formData.message) validationErrors.message = "Message is required";
+        if (!formData.message.trim()) validationErrors.message = "Message is required";
         return validationErrors;
     };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         const validationErrors = validate();
         if (Object.keys(validationErrors).length > 0) {
@@ -60,45 +59,92 @@ const ContactForm = () => {
                 email: "",
                 message: "",
             });
-            setIsSending(true);
+            // Support both legacy and EmailJS-style env var names.
+            const serviceId = process.env.NEXT_PUBLIC_EMAIL_SERVICE_ID || process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+            const templateId = process.env.NEXT_PUBLIC_EMAIL_TEMPLATE_ID || process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+            const publicKey =
+                process.env.NEXT_PUBLIC_EMAIL_PUBLIC_KEY ||
+                process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ||
+                process.env.NEXT_PUBLIC_EMAIL_API_ID;
 
-            emailjs.send(
-                process.env.NEXT_PUBLIC_EMAIL_SERVICE_ID!, 
-                process.env.NEXT_PUBLIC_EMAIL_TEMPLATE_ID!, 
-                formData, 
-                process.env.NEXT_PUBLIC_EMAIL_API_ID!
-            )
-                .then(() => {
-                    toast.success("Message sent successfully");
-                    setFormData({
-                        name: "",
-                        email: "",
-                        message: "",
-                    });
-                })
-                .catch(() => {
-                    toast.error("Failed to send message. Please try again later");
-                })
-                .finally(() => {
-                    setIsSending(false);
-                });
+            if (!serviceId || !templateId || !publicKey) {
+                const missingEnvVars: string[] = [];
+                if (!serviceId) missingEnvVars.push('NEXT_PUBLIC_EMAIL_SERVICE_ID');
+                if (!templateId) missingEnvVars.push('NEXT_PUBLIC_EMAIL_TEMPLATE_ID');
+                if (!publicKey) missingEnvVars.push('NEXT_PUBLIC_EMAIL_PUBLIC_KEY');
+                toast.error(`Contact form is not configured. Missing: ${missingEnvVars.join(', ')}`);
+                return;
+            }
+
+            setIsSending(true);
+            try {
+                await emailjs.send(
+                    serviceId,
+                    templateId,
+                    {
+                        name: formData.name.trim(),
+                        email: formData.email.trim(),
+                        message: formData.message.trim(),
+                    },
+                    { publicKey }
+                );
+                toast.success("Message sent successfully");
+                setFormData({ name: "", email: "", message: "" });
+            } catch {
+                toast.error("Failed to send message. Check your EmailJS IDs and template variables, then try again.");
+            } finally {
+                setIsSending(false);
+            }
         }
     };
 
     return (
+        <>
+        <Toaster
+            position="top-center"
+            gutter={10}
+            containerStyle={{
+                top: 16,
+                zIndex: 2147483647,
+            }}
+            toastOptions={{
+                duration: 3500,
+                style: {
+                    background: isHydrated && theme === 'dark' ? '#111827' : '#ffffff',
+                    color: isHydrated && theme === 'dark' ? '#f3f4f6' : '#111827',
+                    border: isHydrated && theme === 'dark' ? '1px solid #374151' : '1px solid #e5e7eb',
+                    boxShadow: isHydrated && theme === 'dark'
+                        ? '0 12px 30px rgba(0, 0, 0, 0.45)'
+                        : '0 12px 30px rgba(15, 23, 42, 0.16)',
+                    borderRadius: '12px',
+                    padding: '12px 14px',
+                    maxWidth: 'min(92vw, 460px)',
+                },
+                success: {
+                    iconTheme: {
+                        primary: '#22c55e',
+                        secondary: '#ffffff',
+                    },
+                },
+                error: {
+                    iconTheme: {
+                        primary: '#ef4444',
+                        secondary: '#ffffff',
+                    },
+                },
+            }}
+        />
         <div
           className={`relative overflow-hidden w-full sm:min-h-screen transition-colors duration-300 pt-2 xs:pt-4 sm:pt-10 pb-2 xs:pb-4 sm:pb-6 md:pb-8 lg:pb-10 ${
             isHydrated && theme === 'dark'
-              ? 'bg-gradient-to-b from-[#0c1427] via-[#0f172a] to-[#0A192F]'
+                            ? 'bg-transparent'
               : 'bg-transparent'
           }`}
           id='contact'
         >
-            <NightModeBackdrop variant="purple" />
             <section className={`relative z-10 container mx-auto max-w-6xl pl-2 pr-6 sm:pl-4 sm:pr-8 lg:pl-6 lg:pr-12 pb-2 xs:pb-4 sm:pb-6 md:pb-8 lg:pb-10 transition-colors duration-300 ${
                 isHydrated && theme === 'dark' ? 'text-gray-100' : 'text-gray-800'
             }`}>
-            <Toaster />
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -278,6 +324,7 @@ const ContactForm = () => {
             </motion.div>
         </section>
         </div>
+        </>
     );
 };
 
