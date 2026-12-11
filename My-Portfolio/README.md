@@ -1,4 +1,4 @@
-# Makinthan's Portfolio
+# Kowsika's Portfolio
 
 A modern, responsive portfolio website showcasing my skills, projects, and experience as a Full Stack Developer. Built with cutting-edge technologies for optimal performance and user experience.
 
@@ -52,8 +52,8 @@ A modern, responsive portfolio website showcasing my skills, projects, and exper
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/Makinthan2001/My-Portfolio.git
-cd madhan-portfolio
+git clone https://github.com/2000kowsika/MyPortfolio.git
+cd kowsika-portfolio
 ```
 
 2. **Install dependencies**
@@ -215,7 +215,7 @@ npm run type-check   # Run TypeScript checks
 ## 📁 Project Structure
 
 ```
-madhan-portfolio/
+kowsika-portfolio/
 ├── app/                     # Next.js 15 App Router
 │   ├── globals.css         # Global styles & animations
 │   ├── layout.tsx          # Root layout with metadata
@@ -302,13 +302,14 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 📞 Contact
 
-**Makinthan** - Full Stack Developer
+**Kowsika** - Full Stack Developer
 
-- 📧 Email: mahinthan2001a@gmail.com
-- 📱 Phone: +94 70 4079 547
-- 💼 LinkedIn: [Connect with me](https://linkedin.com/in/your-profile)
-- 🐙 GitHub: [Makinthan2001](https://github.com/Makinthan2001)
+- 📧 Email: kantharubankowsika
+- 📱 Phone: +94 771628701
+- 💼 LinkedIn: [Connect with me](https://www.linkedin.com/in/kowsika-kantharuban-32965631b?utm_source=share_via&utm_content=profile&utm_medium=member_android)
+- 🐙 GitHub: [2000kowsika](https://github.com/account)
 
 ---
 
 ⭐ **If you found this portfolio template helpful, please give it a star!**
+7

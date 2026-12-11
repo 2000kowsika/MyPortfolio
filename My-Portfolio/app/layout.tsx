@@ -21,9 +21,16 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Kowsika - Software Developer",
+  title: "Kowsika Portfolio - Software Developer",
   description:
     "Portfolio website of Kowsika - Software Developer showcasing projects, skills, and experience in modern web development.",
+  openGraph: {
+    title: "Kowsika Portfolio - Software Developer",
+    description:
+      "Portfolio website of Kowsika - Software Developer showcasing projects, skills, and experience in modern web development.",
+    siteName: "Kowsika Portfolio",
+    type: "website",
+  },
   icons: {
     icon: [
       { url: "/favicon.png", sizes: "32x32", type: "image/png" },
