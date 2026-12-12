@@ -45,7 +45,7 @@ const SkillsAnimation = () => {
   const duplicatedTechnologies = [...technologies, ...technologies, ...technologies];
 
   return (
-    <aside className={`fixed left-0 top-0 h-screen w-24 backdrop-blur-md border-r z-50 overflow-hidden shadow-xl transition-colors duration-300 hidden md:block ${
+    <aside className={`fixed left-0 top-0 h-screen w-10 md:w-24 backdrop-blur-md border-r z-50 overflow-hidden shadow-xl transition-colors duration-300 ${
       theme === 'dark' 
         ? 'bg-gray-900 border-gray-700/50' 
         : 'bg-white border-gray-200/50'
@@ -60,13 +60,13 @@ const SkillsAnimation = () => {
       </div>
       
       {/* Vertical Scrolling Column */}
-      <div className="relative h-full w-full overflow-hidden py-4">
-        <div className="flex flex-col animate-scroll-vertical space-y-4" style={{ minHeight: "max-content" }}>
+      <div className="relative h-full w-full overflow-hidden py-2 md:py-4">
+        <div className="flex flex-col animate-scroll-vertical space-y-2 md:space-y-4" style={{ minHeight: "max-content" }}>
           {duplicatedTechnologies.map((tech, index) => (
             <div
               key={`sidebar-${index}`}
               className={`group flex-shrink-0 flex flex-col items-center justify-center
-                w-16 h-16 backdrop-blur-sm rounded-xl shadow-md hover:shadow-lg 
+                w-8 h-8 md:w-16 md:h-16 backdrop-blur-sm rounded-lg md:rounded-xl shadow-md hover:shadow-lg
                 border transition-all duration-300 hover:scale-105 cursor-pointer mx-auto
                 hover:border-blue-200/60 hover:bg-gradient-to-br hover:to-blue-50/50
                 ${
@@ -77,13 +77,13 @@ const SkillsAnimation = () => {
               title={tech.name}
             >
               <div className="relative z-10 flex flex-col items-center">
-                <div className="w-8 h-8 relative transition-transform duration-300 group-hover:scale-110">
+                <div className="w-5 h-5 md:w-8 md:h-8 relative transition-transform duration-300 group-hover:scale-110">
                   <Image
                     src={tech.icon}
                     alt={tech.name}
                     fill
                     className="object-contain filter group-hover:brightness-110 transition-all duration-300"
-                    sizes="32px"
+                    sizes="(max-width: 767px) 20px, 32px"
                   />
                 </div>
               </div>

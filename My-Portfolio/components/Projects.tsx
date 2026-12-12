@@ -273,7 +273,7 @@ const Projects = () => {
 
   return (
     <motion.section
-      className={`relative w-full min-h-screen transition-colors duration-300 px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pb-16 md:pb-20 ${theme === "dark"
+      className={`relative w-full min-h-screen transition-colors duration-300 px-3 sm:px-6 lg:px-8 pt-10 pb-12 sm:pb-16 md:pb-20 ${theme === "dark"
         ? "text-gray-100 bg-transparent"
         : "text-gray-800 bg-white"
         }`}
@@ -281,7 +281,7 @@ const Projects = () => {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.01 }}
     >
       {/* Animated background effects */}
       <div className="absolute inset-0 overflow-hidden">
@@ -295,7 +295,7 @@ const Projects = () => {
 
       {/* Content Container */}
       <div
-        className={`relative pl-2 pr-6 sm:pl-4 sm:pr-8 md:pl-8 md:pr-16 lg:pl-16 lg:pr-28 pb-16 transition-colors duration-300 ${theme === "dark" ? "text-gray-100" : "text-gray-800"
+        className={`relative px-0 sm:pl-4 sm:pr-8 md:pl-8 md:pr-16 lg:pl-16 lg:pr-28 pb-16 transition-colors duration-300 ${theme === "dark" ? "text-gray-100" : "text-gray-800"
           }`}
       >
         <motion.div
@@ -323,7 +323,7 @@ const Projects = () => {
           />
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-7xl mx-auto px-0 sm:px-6">
           {(PROJECTS as Project[]).map((project, index) =>
             project.name === "Car Rental" ? (
               <ShowcaseProjectCard
