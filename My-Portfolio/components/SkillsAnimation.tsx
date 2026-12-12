@@ -22,22 +22,22 @@ import nodejsIcon from "@/assets/nodeJs.png";
 import mongodbIcon from "@/assets/mongoDB.png";
 
 const technologies = [
-  { name: "Java", icon: javaIcon },
-  { name: "C", icon: cIcon },
-  { name: "PHP", icon: phpIcon },
-  { name: "Python", icon: pythonIcon },
-  { name: "JavaScript", icon: javascriptIcon },
-  { name: "React", icon: reactIcon },
-  { name: "HTML", icon: htmlIcon },
-  { name: "CSS", icon: cssIcon },
-  { name: "Bootstrap", icon: bootstrapIcon },
-  { name: "Tailwind CSS", icon: tailwindIcon },
-  { name: "Git", icon: gitIcon },
-  { name: "GitHub", icon: githubIcon },
-  { name: "MySQL", icon: mysqlIcon },
-  { name: "Next.js", icon: nextjsIcon },
-  { name: "Node.js", icon: nodejsIcon },
-  { name: "MongoDB", icon: mongodbIcon },
+  { icon: javaIcon },
+  { icon: cIcon },
+  { icon: phpIcon },
+  { icon: pythonIcon },
+  { icon: javascriptIcon },
+  { icon: reactIcon },
+  { icon: htmlIcon },
+  { icon: cssIcon },
+  { icon: bootstrapIcon },
+  { icon: tailwindIcon },
+  { icon: gitIcon },
+  { icon: githubIcon },
+  { icon: mysqlIcon },
+  { icon: nextjsIcon },
+  { icon: nodejsIcon },
+  { icon: mongodbIcon },
 ];
 
 const SkillsAnimation = () => {
@@ -61,7 +61,7 @@ const SkillsAnimation = () => {
       
       {/* Vertical Scrolling Column */}
       <div className="relative h-full w-full overflow-hidden py-2 md:py-4">
-        <div className="flex flex-col animate-scroll-vertical space-y-2 md:space-y-4" style={{ minHeight: "max-content" }}>
+        <div className="flex flex-col animate-scroll-vertical space-y-2 md:space-y-4" style={{ minHeight: "max-content" }} aria-hidden="true">
           {duplicatedTechnologies.map((tech, index) => (
             <div
               key={`sidebar-${index}`}
@@ -74,13 +74,13 @@ const SkillsAnimation = () => {
                     ? 'bg-gray-800 border-gray-600 hover:from-gray-700 hover:to-blue-900/50 hover:border-blue-400/60'
                     : 'bg-white border-gray-200 hover:from-white hover:border-blue-200/60'
                 }`}
-              title={tech.name}
             >
               <div className="relative z-10 flex flex-col items-center">
                 <div className="w-5 h-5 md:w-8 md:h-8 relative transition-transform duration-300 group-hover:scale-110">
                   <Image
                     src={tech.icon}
-                    alt={tech.name}
+                    alt=""
+                    aria-hidden="true"
                     fill
                     className="object-contain filter group-hover:brightness-110 transition-all duration-300"
                     sizes="(max-width: 767px) 20px, 32px"
